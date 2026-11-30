@@ -1092,11 +1092,13 @@ body.quarto-dark .policy-widget {
 }
 
 .policy-widget .peak-dot,
+.policy-widget .peak-label,
 .policy-widget .x-star {
   fill: var(--peak);
 }
 
-.policy-widget .choice-mark {
+.policy-widget .choice-mark,
+.policy-widget .choice-label {
   fill: var(--choice);
 }
 
