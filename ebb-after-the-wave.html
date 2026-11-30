@@ -357,7 +357,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 22, 2026</p>
+      <p class="date-modified">November 30, 2026</p>
     </div>
   </div>
     
@@ -374,7 +374,7 @@ div.csl-indent {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Work in progress.</strong> This page accompanies a conference poster and will be updated as the project develops. Comments are very welcome: <a href="mailto:puqiu.zhao@kcl.ac.uk">puqiu.zhao@kcl.ac.uk</a>.</p>
+<p><strong>Work in progress.</strong> This page accompanies a conference poster and will be updated as the project develops. Comments are very welcome: <a href="#comments">leave one below</a> or email <a href="mailto:puqiu.zhao@kcl.ac.uk">puqiu.zhao@kcl.ac.uk</a>.</p>
 </div>
 </div>
 </div>
@@ -383,6 +383,95 @@ div.csl-indent {
 <p>European Green parties’ electoral performance provides an important barometer of public attitudes towards climate change and societal demand for further climate action. European Parliament elections are particularly valuable because, as second-order elections, they allow voters to express their preferences more sincerely. The 2019 election marked a significant breakthrough for Green parties, widely associated with the European Green Deal. However, most Green parties experienced declining vote shares in 2024.</p>
 <p><strong>Research question.</strong> Why did the crises lead to a decline in support for some Green parties, while others maintained or even increased their support?</p>
 <p>Existing studies explain the universal decline from the environmental and economic trade-off from the demand and spatial and issue competition from the supply. However, we still do not know why some Green parties have declined while others have gained ground. The paper offers a parsimonious theoretical explanation based on the sanctioning and selection logic, and explains the variation through three main mechanisms: strategic policy changes by Green parties, heterogeneous external shocks, and signals sent by competing political parties. We empirically examine these mechanisms and primarily find that heterogeneous external shocks alone cannot account for the divergence. The paper identifies the party characteristics that enable Green parties to sustain electoral support during the economic crisis.</p>
+</section>
+<section id="comments" class="level2">
+<h2 class="anchored" data-anchor-id="comments">Comments and suggestions</h2>
+<form class="feedback" id="feedback-form" action="https://api.web3forms.com/submit" method="POST">
+  <!-- Web3Forms access key: public by design, it only routes comments to the owner's inbox -->
+  <input type="hidden" name="access_key" value="2fe81d84-48fd-4513-954a-5f2f673617ec">
+  <input type="checkbox" name="botcheck" class="feedback-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <fieldset class="feedback-topics">
+    <legend>What is your comment about?</legend>
+    <label><input type="radio" name="topic" value="General" checked=""><span>General</span></label>
+    <label><input type="radio" name="topic" value="Theory"><span>Theory</span></label>
+    <label><input type="radio" name="topic" value="Data and methods"><span>Data &amp; methods</span></label>
+    <label><input type="radio" name="topic" value="Literature"><span>Literature</span></label>
+  </fieldset>
+
+  <label class="feedback-field">Your comment
+    <textarea name="message" rows="4" required="" maxlength="3000" placeholder="Questions, criticisms or reading suggestions are all welcome."></textarea>
+  </label>
+
+  <div class="feedback-row">
+    <label class="feedback-field"><span>Name <small>(optional)</small></span>
+      <input type="text" name="name" autocomplete="name">
+    </label>
+    <label class="feedback-field"><span>Email <small>(optional, if you would like a reply)</small></span>
+      <input type="email" name="email" autocomplete="email">
+    </label>
+  </div>
+
+  <div class="feedback-actions">
+    <button type="submit">Send comment</button>
+    <p class="feedback-status" role="status" aria-live="polite"></p>
+  </div>
+
+  <p class="feedback-note">Your comment is sent privately to me via Web3Forms and is not shown on this page.</p>
+</form>
+
+<script>
+(function () {
+  var form = document.getElementById('feedback-form');
+  if (!form) return;
+  var status = form.querySelector('.feedback-status');
+  var button = form.querySelector('button');
+  var fallback = 'Please email puqiu.zhao@kcl.ac.uk instead.';
+
+  function show(text, state) {
+    status.textContent = text;
+    status.dataset.state = state || '';
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.elements.access_key.value) {
+      show('This form is not switched on yet. ' + fallback, 'error');
+      return;
+    }
+    if (!form.elements.message.value.trim()) {
+      show('Please write a comment first.', 'error');
+      return;
+    }
+
+    var data = {};
+    new FormData(form).forEach(function (value, key) {
+      if (value) data[key] = value;
+    });
+    data.subject = 'Website comment (' + data.topic + '): ' + document.title;
+    data.from_name = 'puqiuzhao.com';
+
+    button.disabled = true;
+    show('Sending…');
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (!result.success) throw new Error(result.message);
+        form.reset();
+        show('Thank you, your comment has been sent.', 'ok');
+      })
+      .catch(function () {
+        show('Sorry, it could not be sent. ' + fallback, 'error');
+      })
+      .then(function () { button.disabled = false; });
+  });
+})();
+</script>
 </section>
 <section id="literature" class="level2">
 <h2 class="anchored" data-anchor-id="literature">Literature</h2>
