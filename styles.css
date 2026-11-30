@@ -965,10 +965,3 @@ body.quarto-dark .density-figure .density-dot,
 body.quarto-dark .density-figure .density-label {
   fill: #e07a7a;
 }
-
-.density-figure figcaption {
-  font-size: 0.66rem;
-  line-height: 1.45;
-  text-align: center;
-  opacity: 0.65;
-}
