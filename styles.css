@@ -799,3 +799,10 @@ body.quarto-dark .feedback-status[data-state="error"] {
 #refs a {
   overflow-wrap: anywhere;
 }
+
+/* jumping to a section from a button leaves its heading clear of the fixed navbar */
+section#model,
+section#comments,
+section#literature {
+  scroll-margin-top: 5rem;
+}
