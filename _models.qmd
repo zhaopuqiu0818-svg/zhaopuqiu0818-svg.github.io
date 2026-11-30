@@ -241,11 +241,11 @@ $$
     <button type="button" data-k="0.25">Equilibrium</button>
   </div>
   <p class="policy-readout" aria-live="polite">
-    <span class="is-peak">&#9679; Peak of the curve: <em>x</em> = <b>0.00</b></span>
+    <span class="is-peak">&#9679; Peak of the curve: &radic;(&minus;<em>k</em>) = <b>0.00</b></span>
     <span class="is-choice">&#9632; Incumbent&rsquo;s choice: <em>x</em> = <b>0.60</b></span>
     <span class="status"></span>
   </p>
-  <svg viewBox="0 0 420 250" role="img" aria-label="Interactive figure. Lowering the threshold k moves the peak of the curve to the right and changes the policy chosen by the incumbent. The two coincide in equilibrium, at k equal to minus 0.25.">
+  <svg viewBox="0 0 420 272" role="img" aria-label="Interactive figure. Lowering the threshold k moves the peak of the curve to the right and changes the policy chosen by the incumbent. The two coincide in equilibrium, at k equal to minus 0.25.">
     <path class="axis" d="M48,213 V14 M40,205 H405 M348,205 v5 M44,45 h4"/>
     <path class="head" d="M48,9 l-3.5,8 h7 z M410,205 l-8,-3.5 v7 z"/>
     <path class="base"/>
@@ -262,8 +262,10 @@ $$
     <text x="42" y="49" text-anchor="end"><tspan class="v">f</tspan>(0)</text>
     <text x="48" y="226" text-anchor="middle">0</text>
     <text x="348" y="226" text-anchor="middle">1</text>
-    <text class="x-star" y="226" text-anchor="middle"><tspan class="v">x</tspan>*</text>
-    <text x="215" y="244" text-anchor="middle">Policy <tspan class="v">x</tspan></text>
+    <text class="choice-label" y="226" text-anchor="middle"><tspan class="v">x</tspan></text>
+    <text class="peak-label" y="244" text-anchor="middle">√(−<tspan class="v">k</tspan>)</text>
+    <text class="x-star" y="226" text-anchor="middle"><tspan class="v">x</tspan>* = √(−<tspan class="v">k</tspan>*)</text>
+    <text x="215" y="266" text-anchor="middle">Policy <tspan class="v">x</tspan></text>
   </svg>
 </div>
 <script>
@@ -313,7 +315,12 @@ $$
     set('.choice-mark', { x: X(chosen) - 4.5 });
     set('.choice-line', { x1: X(chosen), x2: X(chosen), y1: Y(shape(chosen * chosen + k)) });
     set('.x-star', { x: X(chosen) });
+    set('.choice-label', { x: X(chosen) });
+    set('.peak-label', { x: X(peak) });
+    // in equilibrium the two labels merge into one
     q('.x-star').style.display = equilibrium ? '' : 'none';
+    q('.choice-label').style.display = equilibrium ? 'none' : '';
+    q('.peak-label').style.display = equilibrium ? 'none' : '';
     q('.is-peak b').textContent = peak.toFixed(2);
     q('.is-choice b').textContent = chosen.toFixed(2);
     q('.status').textContent = equilibrium ? 'Equilibrium: the two coincide'
