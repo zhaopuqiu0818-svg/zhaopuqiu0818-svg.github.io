@@ -343,6 +343,8 @@ $$
 
 **As $k$ falls from $0$ to $k^*$:** $k \downarrow$ &ensp;→&ensp; $x^2 + k \downarrow$ &ensp;→&ensp; closer to the peak of $f$ &ensp;→&ensp; $f(x^2 + k) \uparrow$ &ensp;→&ensp; $x \downarrow$
 
+**As $k$ falls below $k^*$:** $k \downarrow$ &ensp;→&ensp; $x^2 + k < 0$ &ensp;→&ensp; away from the peak of $f$ &ensp;→&ensp; $f(x^2 + k) \downarrow$ &ensp;→&ensp; $x \uparrow$
+
 **Step 6. Equilibrium policy.**
 
 $$
