@@ -86,16 +86,45 @@ $$
 \end{aligned}
 $$
 
+:::: {.step-with-figure}
+
+::: {.step-text}
 **Step 5. Voter's payoff (demand side).**
 
 $$
 \begin{aligned}
 &\theta \geq \theta^*:\; a\theta = K,
 \qquad \theta < \theta^*:\; a\theta = 0 \\
-&U(K) = K\,\Pr(\theta \geq \theta^*) = K\,\big[1 - H(\theta^*)\big]
-= K\left[1 - H\!\left(\frac{K}{c}\right)\right]
+&U(K) = K\,\Pr(\theta \geq \theta^*) = K\,\big[1 - H(\theta^*)\big] \\
+&\phantom{U(K)} = K\left[1 - H\!\left(\frac{K}{c}\right)\right]
 \end{aligned}
 $$
+:::
+
+```{=html}
+<figure class="density-figure">
+<svg viewBox="0 0 300 215" role="img" aria-label="Density of theta. The shaded area under the curve to the right of theta star is the probability that theta is at least theta star, equal to one minus H of theta star.">
+  <path class="density-shade" d="M97.1,190 L97.1,63.4 L99.4,65.7 L101.7,68.2 L104.0,70.8 L106.3,73.5 L108.6,76.2 L111.0,79.0 L113.3,81.9 L115.6,84.8 L117.9,87.7 L120.2,90.6 L122.5,93.5 L124.8,96.4 L127.1,99.4 L129.4,102.3 L131.8,105.1 L134.1,108.0 L136.4,110.8 L138.7,113.6 L141.0,116.3 L143.3,119.0 L145.6,121.7 L147.9,124.3 L150.2,126.8 L152.6,129.3 L154.9,131.7 L157.2,134.1 L159.5,136.4 L161.8,138.7 L164.1,140.8 L166.4,143.0 L168.7,145.0 L171.1,147.0 L173.4,148.9 L175.7,150.8 L178.0,152.6 L180.3,154.3 L182.6,156.0 L184.9,157.6 L187.2,159.2 L189.5,160.7 L191.9,162.1 L194.2,163.5 L196.5,164.8 L198.8,166.1 L201.1,167.3 L203.4,168.5 L205.7,169.6 L208.0,170.7 L210.3,171.7 L212.7,172.7 L215.0,173.6 L217.3,174.5 L219.6,175.4 L221.9,176.2 L224.2,176.9 L226.5,177.7 L228.8,178.4 L231.1,179.0 L233.5,179.7 L235.8,180.3 L238.1,180.8 L240.4,181.4 L242.7,181.9 L245.0,182.4 L247.3,182.8 L249.6,183.3 L252.0,183.7 L254.3,184.0 L256.6,184.4 L258.9,184.8 L261.2,185.1 L263.5,185.4 L265.8,185.7 L268.1,186.0 L270.4,186.2 L272.8,186.5 L275.1,186.7 L277.4,186.9 L279.7,187.1 L282.0,187.3 L282.0,190 Z"/>
+  <path class="density-axis" d="M34,198 V14 M26,190 H290"/>
+  <path class="density-head" d="M34,9 l-3.5,8 h7 z M295,190 l-8,-3.5 v7 z"/>
+  <path class="density-cut" d="M97.1,190 V63.4"/>
+  <path class="density-curve" d="M34.0,190.0 L34.0,185.1 L34.1,180.2 L34.2,175.3 L34.4,170.4 L34.6,165.6 L34.9,160.7 L35.2,155.8 L35.6,151.0 L36.0,146.2 L36.5,141.3 L37.0,136.6 L37.6,131.8 L38.2,127.1 L38.9,122.5 L39.6,117.9 L40.3,113.4 L41.2,109.0 L42.0,104.6 L43.0,100.3 L43.9,96.2 L44.9,92.1 L46.0,88.2 L47.1,84.4 L48.3,80.8 L49.5,77.3 L50.8,73.9 L52.1,70.8 L53.4,67.8 L54.9,65.1 L56.3,62.5 L57.8,60.1 L59.4,58.0 L61.0,56.1 L62.7,54.4 L64.4,53.0 L66.1,51.8 L68.0,50.9 L69.8,50.3 L71.7,49.9 L73.7,49.7 L75.7,49.8 L77.7,50.2 L79.9,50.9 L82.0,51.8 L84.2,52.9 L86.5,54.3 L88.8,56.0 L91.1,57.9 L93.5,60.0 L96.0,62.3 L98.5,64.8 L101.1,67.5 L103.7,70.4 L106.3,73.5 L109.0,76.7 L111.8,80.0 L114.6,83.5 L117.4,87.1 L120.3,90.7 L123.3,94.5 L126.3,98.3 L129.3,102.1 L132.4,106.0 L135.6,109.8 L138.8,113.7 L142.0,117.5 L145.3,121.3 L148.7,125.1 L152.1,128.8 L155.5,132.4 L159.0,135.9 L162.6,139.4 L166.2,142.7 L169.8,145.9 L173.5,149.0 L177.2,152.0 L181.0,154.9 L184.9,157.6 L188.8,160.2 L192.7,162.6 L196.7,165.0 L200.8,167.1 L204.8,169.2 L209.0,171.1 L213.2,172.9 L217.4,174.6 L221.7,176.1 L226.1,177.5 L230.4,178.8 L234.9,180.0 L239.4,181.1 L243.9,182.1 L248.5,183.0 L253.1,183.9 L257.8,184.6 L262.6,185.3 L267.3,185.9 L272.2,186.4 L277.1,186.9 L282.0,187.3"/>
+  <path class="density-leader" d="M172,90 L129.1,144.8"/>
+  <circle class="density-dot" cx="129.1" cy="144.8" r="2.4"/>
+  <text x="43" y="15"><tspan class="v">h</tspan>(<tspan class="v">θ</tspan>)</text>
+  <text x="291" y="206" text-anchor="middle" class="v">θ</text>
+  <text x="27" y="205" text-anchor="end">0</text>
+  <text x="97.1" y="207" text-anchor="middle"><tspan class="v">θ</tspan>*</text>
+  <g class="density-label">
+    <text x="160" y="63">Pr(<tspan class="v">θ</tspan> ≥ <tspan class="v">θ</tspan>*)</text>
+    <text x="160" y="80">= 1 − <tspan class="v">H</tspan>(<tspan class="v">θ</tspan>*)</text>
+  </g>
+</svg>
+<figcaption>Illustration with <em>H</em>(<em>θ</em>) = 1 − exp(−<em>θ</em><sup>1.5</sup>), which satisfies Assumption 5; <em>θ</em>* is drawn at its Step 7 value. The shaded area is 1 − <em>H</em>(<em>θ</em>*).</figcaption>
+</figure>
+```
+
+::::
 
 **Step 6. Optimal threshold.**
 
