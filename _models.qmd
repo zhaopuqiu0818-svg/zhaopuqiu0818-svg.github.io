@@ -341,6 +341,67 @@ $$
 </script>
 ```
 
+**The electoral incentive.** Moving $x$ away from the voter's ideal lowers the value of re-election at the rate
+
+$$
+\begin{aligned}
+I(x,k) &= -\frac{d}{dx}\,\delta W\big[1 - F(x^2 + k)\big] \\
+&= 2x\,\delta W f(x^2 + k)
+\end{aligned}
+$$
+
+**Why the incumbent stops where $2(1-x) = I(x,k)$.** The incumbent's total payoff has two parts:
+
+$$
+\begin{aligned}
+u(x) &= \underbrace{W - (1-x)^2}_{\text{policy today}} \\
+&\quad + \underbrace{\delta W\big[1 - F(x^2 + k)\big]}_{\text{value of re-election}}
+\end{aligned}
+$$
+
+::: {.explain .explain-parts}
+| Part of $u(x)$ | Derivative with respect to $x$ | Meaning |
+|:--|:--|:--|
+| $W - (1-x)^2$ | $+\,2(1-x)$ | gain from moving towards the incumbent's own ideal |
+| $\delta W\big[1 - F(x^2 + k)\big]$ | $-\,I(x,k)$ | loss because re-election becomes less likely |
+
+: {tbl-colwidths="[30,24,46]"}
+:::
+
+Adding the two gives $u'(x) = 2(1-x) - I(x,k)$.
+
+::: {.explain .explain-sign}
+| Case | Sign of $u'(x)$ | What the incumbent does |
+|:--|:--|:--|
+| $2(1-x) > I(x,k)$ | positive | raises $x$: the gain exceeds the loss |
+| $2(1-x) < I(x,k)$ | negative | lowers $x$: the loss exceeds the gain |
+| $2(1-x) = I(x,k)$ | zero | stays: no change pays |
+
+: {tbl-colwidths="[30,22,48]"}
+:::
+
+So the best policy satisfies $2(1-x) = I(x,k)$, the first-order condition of Step 3. A zero slope marks a maximum when $u''(x) < 0$, which holds in the illustration above.
+
+**What happens when the threshold is lowered.** Behaviour depends on the incentive $I(x,k)$, that is, on how fast the chance of re-election falls as $x$ moves away from the voter. It does not depend on how high that chance is. Starting from a high threshold ($k > k^*$):
+
+1. The bar falls: re-election requires $\varepsilon \geq x^2 + k$, and the right-hand side is now smaller. The incumbent has not moved yet.
+2. $x^2 + k$ moves closer to the peak of $f$, so $f(x^2 + k)$ rises.
+3. The incentive strengthens, and now $I(x,k) > 2(1-x)$.
+4. The incumbent lowers $x$, moving towards the voter.
+5. As $x$ falls, the gain $2(1-x)$ grows until it equals $I(x,k)$ again, at a smaller $x$.
+
+::: {.explain .explain-threshold}
+| Threshold | Chance of re-election | As $k$ falls |
+|:--|:--|:--|
+| High: $k > k^*$, so $x^2 + k > 0$ | below one half | incentive strengthens, $x$ falls |
+| Optimal: $k = k^*$, so $x^2 + k = 0$ | exactly one half | incentive is strongest, $x$ reaches its minimum $x^*$ |
+| Low: $k < k^*$, so $x^2 + k < 0$ | above one half | incentive weakens, $x$ rises |
+
+: {tbl-colwidths="[36,24,40]"}
+:::
+
+**Intuition.** Think of a pass mark. If it is very high, passing is unlikely and a little extra care rarely changes the result. If it is very low, passing is almost certain and slacking costs little. Care matters most when the result is a coin flip. Policy never reaches $0$, because $I(0,k) = 0$ while the policy gain there is $2$.
+
 **Step 6. Equilibrium policy.**
 
 $$
