@@ -803,6 +803,125 @@ Fearon (1999): pure sanctioning
   draw();
 })();
 </script>
+<p><strong>The electoral incentive.</strong> Moving <span class="math inline">\(x\)</span> away from the voter’s ideal lowers the value of re-election at the rate</p>
+<p><span class="math display">\[
+\begin{aligned}
+I(x,k) &amp;= -\frac{d}{dx}\,\delta W\big[1 - F(x^2 + k)\big] \\
+&amp;= 2x\,\delta W f(x^2 + k)
+\end{aligned}
+\]</span></p>
+<p><strong>Why the incumbent stops where <span class="math inline">\(2(1-x) = I(x,k)\)</span>.</strong> The incumbent’s total payoff has two parts:</p>
+<p><span class="math display">\[
+\begin{aligned}
+u(x) &amp;= \underbrace{W - (1-x)^2}_{\text{policy today}} \\
+&amp;\quad + \underbrace{\delta W\big[1 - F(x^2 + k)\big]}_{\text{value of re-election}}
+\end{aligned}
+\]</span></p>
+<div class="explain explain-parts">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 24%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part of <span class="math inline">\(u(x)\)</span></th>
+<th style="text-align: left;">Derivative with respect to <span class="math inline">\(x\)</span></th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(W - (1-x)^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+\,2(1-x)\)</span></td>
+<td style="text-align: left;">gain from moving towards the incumbent’s own ideal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\delta W\big[1 - F(x^2 + k)\big]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\,I(x,k)\)</span></td>
+<td style="text-align: left;">loss because re-election becomes less likely</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Adding the two gives <span class="math inline">\(u'(x) = 2(1-x) - I(x,k)\)</span>.</p>
+<div class="explain explain-sign">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 22%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Case</th>
+<th style="text-align: left;">Sign of <span class="math inline">\(u'(x)\)</span></th>
+<th style="text-align: left;">What the incumbent does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(2(1-x) &gt; I(x,k)\)</span></td>
+<td style="text-align: left;">positive</td>
+<td style="text-align: left;">raises <span class="math inline">\(x\)</span>: the gain exceeds the loss</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(2(1-x) &lt; I(x,k)\)</span></td>
+<td style="text-align: left;">negative</td>
+<td style="text-align: left;">lowers <span class="math inline">\(x\)</span>: the loss exceeds the gain</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(2(1-x) = I(x,k)\)</span></td>
+<td style="text-align: left;">zero</td>
+<td style="text-align: left;">stays: no change pays</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So the best policy satisfies <span class="math inline">\(2(1-x) = I(x,k)\)</span>, the first-order condition of Step 3. A zero slope marks a maximum when <span class="math inline">\(u''(x) &lt; 0\)</span>, which holds in the illustration above.</p>
+<p><strong>What happens when the threshold is lowered.</strong> Behaviour depends on the incentive <span class="math inline">\(I(x,k)\)</span>, that is, on how fast the chance of re-election falls as <span class="math inline">\(x\)</span> moves away from the voter. It does not depend on how high that chance is. Starting from a high threshold (<span class="math inline">\(k &gt; k^*\)</span>):</p>
+<ol type="1">
+<li>The bar falls: re-election requires <span class="math inline">\(\varepsilon \geq x^2 + k\)</span>, and the right-hand side is now smaller. The incumbent has not moved yet.</li>
+<li><span class="math inline">\(x^2 + k\)</span> moves closer to the peak of <span class="math inline">\(f\)</span>, so <span class="math inline">\(f(x^2 + k)\)</span> rises.</li>
+<li>The incentive strengthens, and now <span class="math inline">\(I(x,k) &gt; 2(1-x)\)</span>.</li>
+<li>The incumbent lowers <span class="math inline">\(x\)</span>, moving towards the voter.</li>
+<li>As <span class="math inline">\(x\)</span> falls, the gain <span class="math inline">\(2(1-x)\)</span> grows until it equals <span class="math inline">\(I(x,k)\)</span> again, at a smaller <span class="math inline">\(x\)</span>.</li>
+</ol>
+<div class="explain explain-threshold">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 24%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Threshold</th>
+<th style="text-align: left;">Chance of re-election</th>
+<th style="text-align: left;">As <span class="math inline">\(k\)</span> falls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">High: <span class="math inline">\(k &gt; k^*\)</span>, so <span class="math inline">\(x^2 + k &gt; 0\)</span></td>
+<td style="text-align: left;">below one half</td>
+<td style="text-align: left;">incentive strengthens, <span class="math inline">\(x\)</span> falls</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Optimal: <span class="math inline">\(k = k^*\)</span>, so <span class="math inline">\(x^2 + k = 0\)</span></td>
+<td style="text-align: left;">exactly one half</td>
+<td style="text-align: left;">incentive is strongest, <span class="math inline">\(x\)</span> reaches its minimum <span class="math inline">\(x^*\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Low: <span class="math inline">\(k &lt; k^*\)</span>, so <span class="math inline">\(x^2 + k &lt; 0\)</span></td>
+<td style="text-align: left;">above one half</td>
+<td style="text-align: left;">incentive weakens, <span class="math inline">\(x\)</span> rises</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Intuition.</strong> Think of a pass mark. If it is very high, passing is unlikely and a little extra care rarely changes the result. If it is very low, passing is almost certain and slacking costs little. Care matters most when the result is a coin flip. Policy never reaches <span class="math inline">\(0\)</span>, because <span class="math inline">\(I(0,k) = 0\)</span> while the policy gain there is <span class="math inline">\(2\)</span>.</p>
 <p><strong>Step 6. Equilibrium policy.</strong></p>
 <p><span class="math display">\[
 x^* = \frac{1}{1 + \delta W f(0)}
