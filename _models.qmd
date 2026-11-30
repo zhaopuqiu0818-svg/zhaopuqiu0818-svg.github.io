@@ -1,0 +1,124 @@
+## Formal model {#model}
+
+<!-- one collapsible block per model: copy the <details> ... </details> block to add the next one -->
+
+```{=html}
+<!-- stop short inline formulas being split across two lines -->
+<script>window.MathJax = { output: { linebreaks: { inline: false } } };</script>
+```
+
+### Sanctioning model
+
+<details class="model">
+<summary>Ferejohn (1986)</summary>
+
+**Assumptions.**
+
+1. All politicians are identical, and voters share the same preferences (a representative voter).
+2. The game is repeated infinitely; future payoffs are discounted by $\delta \in (0,1)$.
+3. In each period: (i) the voter announces a threshold $K$; (ii) external environment draws the state $\theta \geq 0$ from $H$, observed by the incumbent but not by the voter; (iii) the incumbent chooses effort $a \geq 0$; (iv) the voter observes only the outcome $a\theta$ and re-elects the incumbent if and only if $a\theta \geq K$.
+4. The incumbent receives $W - \phi(a)$ per period in office, where $\phi(0) = 0$, $\phi' > 0$, $\phi'' > 0$; the voter receives $a\theta$.
+5. $\big[1 - H(x)\big]/h(x)$ is decreasing in $x$.
+
+**Notation.**
+
+| Symbol | Meaning |
+|:--|:--|
+| $\theta$ | state of the economy (external environment), observed only by the incumbent |
+| $H,\ h$ | CDF and density of $\theta$ |
+| $a$ | incumbent's effort |
+| $\phi(a)$ | cost of effort |
+| $a\theta$ | outcome observed by the voter |
+| $K$ | voter's performance threshold |
+| $W$ | per-period value of holding office |
+| $\delta$ | discount factor |
+| $V^I,\ V^O$ | expected discounted value of being in office / in opposition |
+| $c$ | maximum effort the incumbent is willing to exert, $\phi^{-1}\!\big(\delta(V^I - V^O)\big)$ |
+| $\theta^*$ | cutoff state above which the incumbent complies |
+| $U(K)$ | voter's expected per-period payoff |
+
+: {tbl-colwidths="[18,82]"}
+
+**Step 1. Re-election rule.**
+
+$$
+\begin{aligned}
+&\text{re-elect} \iff a\theta \geq K \\
+&a\theta = K \;\Rightarrow\; a = \frac{K}{\theta}
+\end{aligned}
+$$
+
+**Step 2. Two options of the incumbent.**
+
+$$
+\begin{aligned}
+&\text{Comply: } a = \frac{K}{\theta}
+\;\Rightarrow\; W - \phi\!\left(\frac{K}{\theta}\right) + \delta V^I \\
+&\text{Shirk: } a = 0,\; \phi(0) = 0
+\;\Rightarrow\; W + \delta V^O
+\end{aligned}
+$$
+
+**Step 3. Comparison.**
+
+$$
+\begin{aligned}
+&W - \phi\!\left(\frac{K}{\theta}\right) + \delta V^I \;\geq\; W + \delta V^O \\
+&\iff \phi\!\left(\frac{K}{\theta}\right) \;\leq\; \delta V^I - \delta V^O \\
+&\iff \phi\!\left(\frac{K}{\theta}\right) \;\leq\; \delta\,(V^I - V^O)
+\end{aligned}
+$$
+
+**Step 4. Cutoff state (supply side).**
+
+$$
+\begin{aligned}
+&c \equiv \phi^{-1}\!\big(\delta\,(V^I - V^O)\big),
+\qquad \phi^{-1} \text{ increasing} \\
+&\phi\!\left(\frac{K}{\theta}\right) \leq \delta\,(V^I - V^O)
+\iff \frac{K}{\theta} \leq c
+\iff \theta \geq \frac{K}{c} \equiv \theta^* \\
+&a(\theta) =
+\begin{cases}
+  K/\theta & \text{if } \theta \geq \theta^* \\
+  0        & \text{if } \theta < \theta^*
+\end{cases}
+\end{aligned}
+$$
+
+**Step 5. Voter's payoff (demand side).**
+
+$$
+\begin{aligned}
+&\theta \geq \theta^*:\; a\theta = K,
+\qquad \theta < \theta^*:\; a\theta = 0 \\
+&U(K) = K\,\Pr(\theta \geq \theta^*) = K\,\big[1 - H(\theta^*)\big]
+= K\left[1 - H\!\left(\frac{K}{c}\right)\right]
+\end{aligned}
+$$
+
+**Step 6. Optimal threshold.**
+
+$$
+\begin{aligned}
+&\frac{d}{dK}\,H\!\left(\frac{K}{c}\right)
+= \frac{1}{c}\,h\!\left(\frac{K}{c}\right) \\
+&U'(K) = 1 - H\!\left(\frac{K}{c}\right) - \frac{K}{c}\,h\!\left(\frac{K}{c}\right) = 0 \\
+&\frac{K^*}{c}\,h(\theta^*) = 1 - H(\theta^*) \\
+&K^* = c\,\frac{1 - H(\theta^*)}{h(\theta^*)}
+= \phi^{-1}\!\big(\delta\,(V^I - V^O)\big)\,\frac{1 - H(\theta^*)}{h(\theta^*)}
+\end{aligned}
+$$
+
+**Step 7. Equilibrium cutoff.**
+
+$$
+\begin{aligned}
+&\theta^* = \frac{K^*}{c}
+= \frac{1}{c}\cdot c\,\frac{1 - H(\theta^*)}{h(\theta^*)}
+\;\Rightarrow\; \theta^* = \frac{1 - H(\theta^*)}{h(\theta^*)} \\
+&\Pr(\text{sanctioned}) = H(\theta^*)
+\end{aligned}
+$$
+
+</details>
