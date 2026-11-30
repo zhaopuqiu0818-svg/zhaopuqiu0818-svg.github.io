@@ -1,0 +1,90 @@
+## Comments and suggestions {#comments}
+
+```{=html}
+<form class="feedback" id="feedback-form" action="https://api.web3forms.com/submit" method="POST">
+  <!-- Web3Forms access key: public by design, it only routes comments to the owner's inbox -->
+  <input type="hidden" name="access_key" value="2fe81d84-48fd-4513-954a-5f2f673617ec">
+  <input type="checkbox" name="botcheck" class="feedback-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <fieldset class="feedback-topics">
+    <legend>What is your comment about?</legend>
+    <label><input type="radio" name="topic" value="General" checked><span>General</span></label>
+    <label><input type="radio" name="topic" value="Theory"><span>Theory</span></label>
+    <label><input type="radio" name="topic" value="Data and methods"><span>Data &amp; methods</span></label>
+    <label><input type="radio" name="topic" value="Literature"><span>Literature</span></label>
+  </fieldset>
+
+  <label class="feedback-field">Your comment
+    <textarea name="message" rows="4" required maxlength="3000" placeholder="Questions, criticisms or reading suggestions are all welcome."></textarea>
+  </label>
+
+  <div class="feedback-row">
+    <label class="feedback-field"><span>Name <small>(optional)</small></span>
+      <input type="text" name="name" autocomplete="name">
+    </label>
+    <label class="feedback-field"><span>Email <small>(optional, if you would like a reply)</small></span>
+      <input type="email" name="email" autocomplete="email">
+    </label>
+  </div>
+
+  <div class="feedback-actions">
+    <button type="submit">Send comment</button>
+    <p class="feedback-status" role="status" aria-live="polite"></p>
+  </div>
+
+  <p class="feedback-note">Your comment is sent privately to me via Web3Forms and is not shown on this page.</p>
+</form>
+
+<script>
+(function () {
+  var form = document.getElementById('feedback-form');
+  if (!form) return;
+  var status = form.querySelector('.feedback-status');
+  var button = form.querySelector('button');
+  var fallback = 'Please email puqiu.zhao@kcl.ac.uk instead.';
+
+  function show(text, state) {
+    status.textContent = text;
+    status.dataset.state = state || '';
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.elements.access_key.value) {
+      show('This form is not switched on yet. ' + fallback, 'error');
+      return;
+    }
+    if (!form.elements.message.value.trim()) {
+      show('Please write a comment first.', 'error');
+      return;
+    }
+
+    var data = {};
+    new FormData(form).forEach(function (value, key) {
+      if (value) data[key] = value;
+    });
+    data.subject = 'Website comment (' + data.topic + '): ' + document.title;
+    data.from_name = 'puqiuzhao.com';
+
+    button.disabled = true;
+    show('Sending…');
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (!result.success) throw new Error(result.message);
+        form.reset();
+        show('Thank you, your comment has been sent.', 'ok');
+      })
+      .catch(function () {
+        show('Sorry, it could not be sent. ' + fallback, 'error');
+      })
+      .then(function () { button.disabled = false; });
+  });
+})();
+</script>
+```

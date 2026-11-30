@@ -622,3 +622,180 @@ body.quarto-dark .research-section {
     display: none;
   }
 }
+
+/* feedback form (_feedback.qmd) */
+.feedback {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.feedback-trap {
+  display: none;
+}
+
+.feedback-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.feedback-topics legend {
+  float: none;
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+}
+
+.feedback-topics label {
+  position: relative;
+  cursor: pointer;
+}
+
+.feedback-topics input {
+  position: absolute;
+  opacity: 0;
+}
+
+.feedback-topics span {
+  display: block;
+  padding: 0.1rem 0.75rem;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.feedback-topics input:checked + span {
+  border-color: #b03a3a;
+  background: #b03a3a;
+  color: #fff;
+}
+
+.feedback-topics input:focus-visible + span {
+  outline: 2px solid #c9a66b;
+  outline-offset: 2px;
+}
+
+.feedback-field {
+  display: block;
+  min-width: 0;
+  margin: 0 0 0.65rem;
+}
+
+.feedback-field small {
+  opacity: 0.6;
+}
+
+.feedback-field input,
+.feedback-field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 4px;
+  background: #fff;
+  color: #1a1a1a;
+  font: inherit;
+  line-height: 1.5;
+}
+
+.feedback-field textarea {
+  resize: vertical;
+}
+
+.feedback-field input:focus,
+.feedback-field textarea:focus {
+  border-color: #c9a66b;
+  outline: 2px solid rgba(201, 166, 107, 0.35);
+}
+
+body.quarto-dark .feedback-field input,
+body.quarto-dark .feedback-field textarea {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6e6e6;
+}
+
+.feedback-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  column-gap: 0.75rem;
+}
+
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.feedback-actions button {
+  padding: 0.25rem 1rem;
+  border: 1.5px solid #b03a3a;
+  border-radius: 2px;
+  background: transparent;
+  color: #b03a3a;
+  font-size: 0.75rem;
+}
+
+.feedback-actions button:hover {
+  background: #b03a3a;
+  color: #fff;
+}
+
+.feedback-actions button:disabled {
+  opacity: 0.5;
+}
+
+body.quarto-dark .feedback-actions button {
+  border-color: #e07a7a;
+  color: #e07a7a;
+}
+
+body.quarto-dark .feedback-actions button:hover {
+  background: #e07a7a;
+  color: #111;
+}
+
+.feedback .feedback-status {
+  margin: 0;
+}
+
+.feedback-status[data-state="ok"] {
+  color: #1f8a3b;
+}
+
+.feedback-status[data-state="error"] {
+  color: #b03a3a;
+}
+
+body.quarto-dark .feedback-status[data-state="ok"] {
+  color: #5fd37e;
+}
+
+body.quarto-dark .feedback-status[data-state="error"] {
+  color: #e07a7a;
+}
+
+.feedback .feedback-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.66rem;
+  opacity: 0.6;
+}
+
+/* 16px inputs stop iPhones zooming in when a field is tapped */
+@media (max-width: 600px) {
+  .feedback-field input,
+  .feedback-field textarea {
+    font-size: 16px;
+  }
+}
+
+/* long DOI and article links in reference lists wrap instead of widening the page on phones */
+#refs a {
+  overflow-wrap: anywhere;
+}

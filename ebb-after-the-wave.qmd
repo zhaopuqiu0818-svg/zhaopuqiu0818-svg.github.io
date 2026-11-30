@@ -12,7 +12,7 @@ toc: false
 ---
 
 ::: {.callout-note appearance="simple"}
-**Work in progress.** This page accompanies a conference poster and will be updated as the project develops. Comments are very welcome: [puqiu.zhao@kcl.ac.uk](mailto:puqiu.zhao@kcl.ac.uk).
+**Work in progress.** This page accompanies a conference poster and will be updated as the project develops. Comments are very welcome: [leave one below](#comments) or email [puqiu.zhao@kcl.ac.uk](mailto:puqiu.zhao@kcl.ac.uk).
 :::
 
 ## About the project
@@ -22,6 +22,8 @@ European Green parties’ electoral performance provides an important barometer 
 **Research question.** Why did the crises lead to a decline in support for some Green parties, while others maintained or even increased their support?
 
 Existing studies explain the universal decline from the environmental and economic trade-off from the demand and spatial and issue competition from the supply. However, we still do not know why some Green parties have declined while others have gained ground. The paper offers a parsimonious theoretical explanation based on the sanctioning and selection logic, and explains the variation through three main mechanisms: strategic policy changes by Green parties, heterogeneous external shocks, and signals sent by competing political parties. We empirically examine these mechanisms and primarily find that heterogeneous external shocks alone cannot account for the divergence. The paper identifies the party characteristics that enable Green parties to sustain electoral support during the economic crisis.
+
+{{< include _feedback.qmd >}}
 
 ## Literature
 
