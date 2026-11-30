@@ -806,3 +806,76 @@ section#comments,
 section#literature {
   scroll-margin-top: 5rem;
 }
+
+/* formal models (_models.qmd): one collapsible block per model */
+.model {
+  margin: 0 0 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.model summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Libre Baskerville", Baskerville, Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.model summary::-webkit-details-marker {
+  display: none;
+}
+
+.model summary::before {
+  content: "\25B8";
+  display: inline-block;
+  width: 1.3em;
+  color: #b03a3a;
+}
+
+.model[open] summary::before {
+  content: "\25BE";
+}
+
+body.quarto-dark .model summary::before {
+  color: #e07a7a;
+}
+
+.model[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.model table {
+  font-size: 0.8rem;
+}
+
+.model table th,
+.model table td {
+  padding: 0.15rem 0.5rem;
+  vertical-align: middle;
+}
+
+/* wide equations scroll inside the block on phones instead of widening the page */
+.model mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+}
+
+@media (max-width: 600px) {
+  .model {
+    padding: 0.55rem 0.7rem;
+  }
+
+  .model mjx-container[display="true"] {
+    font-size: 90% !important;
+  }
+}
+
+/* model family headings sit just below the "Formal model" section title */
+#quarto-document-content:has(.quarto-title-meta-author) section#model h3 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 0.98rem;
+}

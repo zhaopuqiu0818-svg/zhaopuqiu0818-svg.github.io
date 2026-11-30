@@ -106,6 +106,35 @@ div.csl-indent {
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon_io/apple-touch-icon.png">
 <script defer="" src="https://cloud.umami.is/script.js" data-website-id="f5ab5e45-15b4-49d7-adbd-6c1e07c4853e"></script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -386,7 +415,156 @@ div.csl-indent {
 </section>
 <section id="model" class="level2">
 <h2 class="anchored" data-anchor-id="model">Formal model</h2>
-<p>The formal derivation of the theoretical argument will be added here soon.</p>
+<!-- one collapsible block per model: copy the <details> ... </details> block to add the next one -->
+<!-- stop short inline formulas being split across two lines -->
+<script>window.MathJax = { output: { linebreaks: { inline: false } } };</script>
+<section id="sanctioning-model" class="level3">
+<h3 class="anchored" data-anchor-id="sanctioning-model">Sanctioning model</h3>
+<details class="model">
+<summary>
+Ferejohn (1986)
+</summary>
+<p><strong>Assumptions.</strong></p>
+<ol type="1">
+<li>All politicians are identical, and voters share the same preferences (a representative voter).</li>
+<li>The game is repeated infinitely; future payoffs are discounted by <span class="math inline">\(\delta \in (0,1)\)</span>.</li>
+<li>In each period: (i) the voter announces a threshold <span class="math inline">\(K\)</span>; (ii) external environment draws the state <span class="math inline">\(\theta \geq 0\)</span> from <span class="math inline">\(H\)</span>, observed by the incumbent but not by the voter; (iii) the incumbent chooses effort <span class="math inline">\(a \geq 0\)</span>; (iv) the voter observes only the outcome <span class="math inline">\(a\theta\)</span> and re-elects the incumbent if and only if <span class="math inline">\(a\theta \geq K\)</span>.</li>
+<li>The incumbent receives <span class="math inline">\(W - \phi(a)\)</span> per period in office, where <span class="math inline">\(\phi(0) = 0\)</span>, <span class="math inline">\(\phi' &gt; 0\)</span>, <span class="math inline">\(\phi'' &gt; 0\)</span>; the voter receives <span class="math inline">\(a\theta\)</span>.</li>
+<li><span class="math inline">\(\big[1 - H(x)\big]/h(x)\)</span> is decreasing in <span class="math inline">\(x\)</span>.</li>
+</ol>
+<p><strong>Notation.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 82%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span></td>
+<td style="text-align: left;">state of the economy (external environment), observed only by the incumbent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(H,\ h\)</span></td>
+<td style="text-align: left;">CDF and density of <span class="math inline">\(\theta\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: left;">incumbent’s effort</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\phi(a)\)</span></td>
+<td style="text-align: left;">cost of effort</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a\theta\)</span></td>
+<td style="text-align: left;">outcome observed by the voter</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: left;">voter’s performance threshold</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(W\)</span></td>
+<td style="text-align: left;">per-period value of holding office</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">discount factor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(V^I,\ V^O\)</span></td>
+<td style="text-align: left;">expected discounted value of being in office / in opposition</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c\)</span></td>
+<td style="text-align: left;">maximum effort the incumbent is willing to exert, <span class="math inline">\(\phi^{-1}\!\big(\delta(V^I - V^O)\big)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\theta^*\)</span></td>
+<td style="text-align: left;">cutoff state above which the incumbent complies</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(U(K)\)</span></td>
+<td style="text-align: left;">voter’s expected per-period payoff</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1. Re-election rule.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{re-elect} \iff a\theta \geq K \\
+&amp;a\theta = K \;\Rightarrow\; a = \frac{K}{\theta}
+\end{aligned}
+\]</span></p>
+<p><strong>Step 2. Two options of the incumbent.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{Comply: } a = \frac{K}{\theta}
+\;\Rightarrow\; W - \phi\!\left(\frac{K}{\theta}\right) + \delta V^I \\
+&amp;\text{Shirk: } a = 0,\; \phi(0) = 0
+\;\Rightarrow\; W + \delta V^O
+\end{aligned}
+\]</span></p>
+<p><strong>Step 3. Comparison.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;W - \phi\!\left(\frac{K}{\theta}\right) + \delta V^I \;\geq\; W + \delta V^O \\
+&amp;\iff \phi\!\left(\frac{K}{\theta}\right) \;\leq\; \delta V^I - \delta V^O \\
+&amp;\iff \phi\!\left(\frac{K}{\theta}\right) \;\leq\; \delta\,(V^I - V^O)
+\end{aligned}
+\]</span></p>
+<p><strong>Step 4. Cutoff state (supply side).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;c \equiv \phi^{-1}\!\big(\delta\,(V^I - V^O)\big),
+\qquad \phi^{-1} \text{ increasing} \\
+&amp;\phi\!\left(\frac{K}{\theta}\right) \leq \delta\,(V^I - V^O)
+\iff \frac{K}{\theta} \leq c
+\iff \theta \geq \frac{K}{c} \equiv \theta^* \\
+&amp;a(\theta) =
+\begin{cases}
+  K/\theta &amp; \text{if } \theta \geq \theta^* \\
+  0        &amp; \text{if } \theta &lt; \theta^*
+\end{cases}
+\end{aligned}
+\]</span></p>
+<p><strong>Step 5. Voter’s payoff (demand side).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\theta \geq \theta^*:\; a\theta = K,
+\qquad \theta &lt; \theta^*:\; a\theta = 0 \\
+&amp;U(K) = K\,\Pr(\theta \geq \theta^*) = K\,\big[1 - H(\theta^*)\big]
+= K\left[1 - H\!\left(\frac{K}{c}\right)\right]
+\end{aligned}
+\]</span></p>
+<p><strong>Step 6. Optimal threshold.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{d}{dK}\,H\!\left(\frac{K}{c}\right)
+= \frac{1}{c}\,h\!\left(\frac{K}{c}\right) \\
+&amp;U'(K) = 1 - H\!\left(\frac{K}{c}\right) - \frac{K}{c}\,h\!\left(\frac{K}{c}\right) = 0 \\
+&amp;\frac{K^*}{c}\,h(\theta^*) = 1 - H(\theta^*) \\
+&amp;K^* = c\,\frac{1 - H(\theta^*)}{h(\theta^*)}
+= \phi^{-1}\!\big(\delta\,(V^I - V^O)\big)\,\frac{1 - H(\theta^*)}{h(\theta^*)}
+\end{aligned}
+\]</span></p>
+<p><strong>Step 7. Equilibrium cutoff.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\theta^* = \frac{K^*}{c}
+= \frac{1}{c}\cdot c\,\frac{1 - H(\theta^*)}{h(\theta^*)}
+\;\Rightarrow\; \theta^* = \frac{1 - H(\theta^*)}{h(\theta^*)} \\
+&amp;\Pr(\text{sanctioned}) = H(\theta^*)
+\end{aligned}
+\]</span></p>
+</details>
+</section>
 </section>
 <section id="comments" class="level2">
 <h2 class="anchored" data-anchor-id="comments">Comments and suggestions</h2>
