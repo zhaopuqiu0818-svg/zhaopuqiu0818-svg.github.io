@@ -966,20 +966,142 @@ body.quarto-dark .density-figure .density-label {
   fill: #e07a7a;
 }
 
-/* second (comparison) curve and guide lines */
-.density-figure .density-alt {
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-dasharray: 5 3;
-  opacity: 0.55;
+/* interactive threshold figure (Fearon, Step 5) */
+.policy-widget {
+  --peak: #b03a3a;
+  --choice: #2563a8;
+  --reached: #1f8a3b;
+  max-width: 33rem;
+  margin: 0.25rem auto 1.25rem;
 }
 
-.density-figure .density-guide-eq {
-  stroke: #b03a3a;
-  stroke-width: 1.2;
+body.quarto-dark .policy-widget {
+  --peak: #e07a7a;
+  --choice: #7fb2e5;
+  --reached: #5fd37e;
+}
+
+.policy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.policy-controls input {
+  flex: 1 1 8rem;
+  min-width: 0;
+  accent-color: var(--peak);
+}
+
+.policy-controls output {
+  min-width: 2.8rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.policy-controls button {
+  padding: 0.05rem 0.6rem;
+  border: 1.5px solid var(--peak);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--peak);
+  font-size: 0.72rem;
+}
+
+.policy-controls button:hover {
+  background: var(--peak);
+  color: #fff;
+}
+
+.policy-widget .policy-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  margin: 0.35rem 0;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.policy-readout .is-peak {
+  color: var(--peak);
+}
+
+.policy-readout .is-choice {
+  color: var(--choice);
+}
+
+.policy-readout .status {
+  opacity: 0.7;
+}
+
+.policy-widget.is-equilibrium .status {
+  color: var(--reached);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.policy-widget svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+  font-family: "STIX Two Text", "Times New Roman", Times, serif;
+  font-size: 13px;
+}
+
+.policy-widget .v {
+  font-style: italic;
+}
+
+.policy-widget svg path,
+.policy-widget svg line {
+  fill: none;
+}
+
+.policy-widget .axis {
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+
+.policy-widget svg path.head {
+  fill: currentColor;
+}
+
+.policy-widget .base {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 3;
+  opacity: 0.5;
+}
+
+.policy-widget .current {
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.policy-widget .choice-line {
+  stroke: var(--choice);
+  stroke-width: 1.6;
+}
+
+.policy-widget .peak-line {
+  stroke: var(--peak);
+  stroke-width: 1.4;
   stroke-dasharray: 4 3;
 }
 
-body.quarto-dark .density-figure .density-guide-eq {
-  stroke: #e07a7a;
+.policy-widget .peak-dot,
+.policy-widget .x-star {
+  fill: var(--peak);
+}
+
+.policy-widget .choice-mark {
+  fill: var(--choice);
+}
+
+@media (max-width: 600px) {
+  .policy-widget svg {
+    font-size: 17px;
+  }
 }

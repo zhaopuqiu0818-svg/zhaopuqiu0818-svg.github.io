@@ -687,8 +687,6 @@ Fearon (1999): pure sanctioning
 &amp;x = \frac{1}{1 + \delta W f(x^2 + k)}
 \end{aligned}
 \]</span></p>
-<div class="step-with-figure">
-<div class="step-text">
 <p><strong>Step 5. Voter’s optimal threshold (demand side).</strong></p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -698,28 +696,106 @@ Fearon (1999): pure sanctioning
 \;\Rightarrow\; k^* = -x^{*2}
 \end{aligned}
 \]</span></p>
+<div class="policy-widget" id="fearon-widget">
+  <div class="policy-controls">
+    <label for="fearon-k">Threshold <em>k</em></label>
+    <input id="fearon-k" type="range" min="0" max="0.6" step="0.01" value="0">
+    <output for="fearon-k">0.00</output>
+    <button type="button" data-k="0"><em>k</em> = 0</button>
+    <button type="button" data-k="0.25">Equilibrium</button>
+  </div>
+  <p class="policy-readout" aria-live="polite">
+    <span class="is-peak">● Peak of the curve: <em>x</em> = <b>0.00</b></span>
+    <span class="is-choice">■ Incumbent’s choice: <em>x</em> = <b>0.60</b></span>
+    <span class="status"></span>
+  </p>
+  <svg viewbox="0 0 420 250" role="img" aria-label="Interactive figure. Lowering the threshold k moves the peak of the curve to the right and changes the policy chosen by the incumbent. The two coincide in equilibrium, at k equal to minus 0.25.">
+    <path class="axis" d="M48,213 V14 M40,205 H405 M348,205 v5 M44,45 h4"></path>
+    <path class="head" d="M48,9 l-3.5,8 h7 z M410,205 l-8,-3.5 v7 z"></path>
+    <path class="base"></path>
+    <path class="current"></path>
+    <line class="choice-line" y2="205"></line>
+    <line class="peak-line" y1="45" y2="205"></line>
+    <circle class="peak-dot" cy="45" r="4.5"></circle>
+    <rect class="choice-mark" y="200.5" width="9" height="9"></rect>
+    <text x="56" y="16"><tspan class="v">f</tspan>(<tspan class="v">ε</tspan> = <tspan class="v">x</tspan>² + <tspan class="v">k</tspan>)</text>
+    <path class="base" d="M268,13 h24"></path>
+    <text x="298" y="17"><tspan class="v">k</tspan> = 0</text>
+    <path class="current" d="M268,30 h24"></path>
+    <text x="298" y="34">chosen <tspan class="v">k</tspan></text>
+    <text x="42" y="49" text-anchor="end"><tspan class="v">f</tspan>(0)</text>
+    <text x="48" y="226" text-anchor="middle">0</text>
+    <text x="348" y="226" text-anchor="middle">1</text>
+    <text class="x-star" y="226" text-anchor="middle"><tspan class="v">x</tspan>*</text>
+    <text x="215" y="244" text-anchor="middle">Policy <tspan class="v">x</tspan></text>
+  </svg>
 </div>
-<figure class="density-figure figure">
-<svg viewbox="0 0 300 228" role="img" aria-label="Two curves over a policy line from zero to one. With threshold zero the curve peaks at policy zero. With the voter's optimal threshold k star equal to minus x star squared, the peak moves to the equilibrium policy x star.">
-  <path class="density-axis" d="M40,188 V14 M32,180 H290 M250,180 v5 M36,45 h4"></path>
-  <path class="density-head" d="M40,9 l-3.5,8 h7 z M295,180 l-8,-3.5 v7 z"></path>
-  <path class="density-guide-eq" d="M145.1,180 V45"></path>
-  <path class="density-alt" d="M40.0,45.0 L42.4,45.0 L44.8,45.0 L47.2,45.0 L49.7,45.0 L52.1,45.0 L54.5,45.0 L56.9,45.0 L59.3,45.0 L61.7,45.0 L64.2,45.1 L66.6,45.1 L69.0,45.2 L71.4,45.2 L73.8,45.3 L76.2,45.4 L78.6,45.5 L81.1,45.6 L83.5,45.8 L85.9,46.0 L88.3,46.2 L90.7,46.4 L93.1,46.7 L95.5,47.0 L98.0,47.4 L100.4,47.9 L102.8,48.3 L105.2,48.9 L107.6,49.5 L110.0,50.1 L112.4,50.8 L114.9,51.6 L117.3,52.5 L119.7,53.5 L122.1,54.5 L124.5,55.6 L126.9,56.8 L129.4,58.1 L131.8,59.5 L134.2,61.0 L136.6,62.6 L139.0,64.3 L141.4,66.1 L143.8,68.0 L146.3,70.0 L148.7,72.1 L151.1,74.3 L153.5,76.6 L155.9,79.0 L158.3,81.5 L160.8,84.1 L163.2,86.7 L165.6,89.5 L168.0,92.3 L170.4,95.2 L172.8,98.1 L175.2,101.1 L177.7,104.2 L180.1,107.3 L182.5,110.4 L184.9,113.5 L187.3,116.7 L189.7,119.8 L192.1,122.9 L194.6,126.0 L197.0,129.1 L199.4,132.1 L201.8,135.1 L204.2,138.0 L206.6,140.9 L209.1,143.7 L211.5,146.3 L213.9,148.9 L216.3,151.4 L218.7,153.8 L221.1,156.1 L223.5,158.2 L226.0,160.2 L228.4,162.1 L230.8,163.9 L233.2,165.6 L235.6,167.2 L238.0,168.6 L240.4,169.9 L242.9,171.1 L245.3,172.2 L247.7,173.2 L250.1,174.1 L252.5,174.9 L254.9,175.6 L257.4,176.3 L259.8,176.8 L262.2,177.3 L264.6,177.7 L267.0,178.1 L269.4,178.4 L271.8,178.7 L274.3,178.9 L276.7,179.1 L279.1,179.3 L281.5,179.4"></path>
-  <path class="density-curve" d="M40.0,69.1 L42.4,69.0 L44.8,69.0 L47.2,68.9 L49.7,68.7 L52.1,68.5 L54.5,68.2 L56.9,67.9 L59.3,67.6 L61.7,67.2 L64.2,66.8 L66.6,66.3 L69.0,65.8 L71.4,65.3 L73.8,64.7 L76.2,64.1 L78.6,63.4 L81.1,62.8 L83.5,62.0 L85.9,61.3 L88.3,60.5 L90.7,59.7 L93.1,58.9 L95.5,58.1 L98.0,57.3 L100.4,56.4 L102.8,55.5 L105.2,54.7 L107.6,53.8 L110.0,53.0 L112.4,52.1 L114.9,51.3 L117.3,50.5 L119.7,49.7 L122.1,49.0 L124.5,48.3 L126.9,47.6 L129.4,47.0 L131.8,46.5 L134.2,46.0 L136.6,45.6 L139.0,45.3 L141.4,45.1 L143.8,45.0 L146.3,45.0 L148.7,45.1 L151.1,45.4 L153.5,45.7 L155.9,46.2 L158.3,46.9 L160.8,47.7 L163.2,48.6 L165.6,49.7 L168.0,51.0 L170.4,52.5 L172.8,54.1 L175.2,55.9 L177.7,57.9 L180.1,60.0 L182.5,62.3 L184.9,64.8 L187.3,67.5 L189.7,70.3 L192.1,73.3 L194.6,76.4 L197.0,79.7 L199.4,83.0 L201.8,86.5 L204.2,90.1 L206.6,93.8 L209.1,97.6 L211.5,101.4 L213.9,105.2 L216.3,109.1 L218.7,113.0 L221.1,116.9 L223.5,120.7 L226.0,124.5 L228.4,128.3 L230.8,131.9 L233.2,135.5 L235.6,138.9 L238.0,142.3 L240.4,145.5 L242.9,148.5 L245.3,151.4 L247.7,154.2 L250.1,156.8 L252.5,159.2 L254.9,161.4 L257.4,163.5 L259.8,165.5 L262.2,167.2 L264.6,168.8 L267.0,170.3 L269.4,171.6 L271.8,172.8 L274.3,173.8 L276.7,174.8 L279.1,175.6 L281.5,176.3"></path>
-  <circle class="density-dot" cx="145.1" cy="45" r="3.2"></circle>
-  <text x="49" y="15"><tspan class="v">f</tspan>(<tspan class="v">ε</tspan> = <tspan class="v">x</tspan>² + <tspan class="v">k</tspan>)</text>
-  <path class="density-alt" d="M180,13 h22"></path>
-  <text x="207" y="17"><tspan class="v">k</tspan> = 0</text>
-  <path class="density-curve" d="M180,30 h22"></path>
-  <text x="207" y="34"><tspan class="v">k</tspan>* = −<tspan class="v">x</tspan>*²</text>
-  <text x="34" y="49" text-anchor="end"><tspan class="v">f</tspan>(0)</text>
-  <text x="40" y="199" text-anchor="middle">0</text>
-  <g class="density-label"><text x="145.1" y="199" text-anchor="middle"><tspan class="v">x</tspan>*</text></g>
-  <text x="250" y="199" text-anchor="middle">1</text>
-  <text x="145" y="221" text-anchor="middle">Policy <tspan class="v">x</tspan></text>
-</svg>
-</figure>
-</div>
+<script>
+(function () {
+  // illustration: epsilon ~ Normal(0, 0.4^2) and delta * W = 1
+  var box = document.getElementById('fearon-widget');
+  var sigma = 0.4;
+  var shape = function (e) { return Math.exp(-e * e / (2 * sigma * sigma)); };
+  var f = function (e) { return shape(e) / (sigma * Math.sqrt(2 * Math.PI)); };
+  var X = function (x) { return 48 + x * 300; };
+  var Y = function (v) { return 205 - v * 160; };
+  var q = function (s) { return box.querySelector(s); };
+  var slider = q('input');
+
+  function curve(k) {
+    var d = '';
+    for (var i = 0; i <= 120; i++) {
+      var x = 1.15 * i / 120;
+      d += (i ? ' L' : 'M') + X(x).toFixed(1) + ',' + Y(shape(x * x + k)).toFixed(1);
+    }
+    return d;
+  }
+
+  // incumbent's best response: solve x (1 + delta W f(x^2 + k)) = 1 by bisection
+  function choice(k) {
+    var lo = 0, hi = 1.5;
+    for (var i = 0; i < 50; i++) {
+      var mid = (lo + hi) / 2;
+      if (mid * (1 + f(mid * mid + k)) < 1) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+
+  function set(selector, attrs) {
+    var el = q(selector);
+    for (var name in attrs) el.setAttribute(name, attrs[name]);
+  }
+
+  function draw() {
+    var m = Number(slider.value), k = m ? -m : 0;
+    var peak = Math.sqrt(m), chosen = choice(k);
+    var equilibrium = Math.abs(peak - chosen) < 0.005;
+    q('output').textContent = (m ? '\u2212' : '') + m.toFixed(2);
+    set('svg > path.current', { d: curve(k) });
+    set('.peak-line', { x1: X(peak), x2: X(peak) });
+    set('.peak-dot', { cx: X(peak) });
+    set('.choice-mark', { x: X(chosen) - 4.5 });
+    set('.choice-line', { x1: X(chosen), x2: X(chosen), y1: Y(shape(chosen * chosen + k)) });
+    set('.x-star', { x: X(chosen) });
+    q('.x-star').style.display = equilibrium ? '' : 'none';
+    q('.is-peak b').textContent = peak.toFixed(2);
+    q('.is-choice b').textContent = chosen.toFixed(2);
+    q('.status').textContent = equilibrium ? 'Equilibrium: the two coincide'
+      : (peak < chosen ? 'The peak is left of the incumbent' : 'The peak is right of the incumbent');
+    box.classList.toggle('is-equilibrium', equilibrium);
+  }
+
+  set('svg > path.base', { d: curve(0) });
+  slider.addEventListener('input', draw);
+  box.querySelectorAll('button').forEach(function (button) {
+    button.addEventListener('click', function () {
+      slider.value = button.dataset.k;
+      draw();
+    });
+  });
+  draw();
+})();
+</script>
 <p><strong>Step 6. Equilibrium policy.</strong></p>
 <p><span class="math display">\[
 x^* = \frac{1}{1 + \delta W f(0)}
