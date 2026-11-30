@@ -965,3 +965,21 @@ body.quarto-dark .density-figure .density-dot,
 body.quarto-dark .density-figure .density-label {
   fill: #e07a7a;
 }
+
+/* second (comparison) curve and guide lines */
+.density-figure .density-alt {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+  opacity: 0.55;
+}
+
+.density-figure .density-guide-eq {
+  stroke: #b03a3a;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+body.quarto-dark .density-figure .density-guide-eq {
+  stroke: #e07a7a;
+}
