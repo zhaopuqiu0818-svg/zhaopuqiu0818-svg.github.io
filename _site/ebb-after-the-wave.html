@@ -587,6 +587,120 @@ Ferejohn (1986)
 \end{aligned}
 \]</span></p>
 </details>
+<details class="model">
+<summary>
+Fearon (1999): pure sanctioning
+</summary>
+<p><strong>Assumptions.</strong></p>
+<ol type="1">
+<li>There are two periods; second-period payoffs are discounted by <span class="math inline">\(\delta \in (0,1)\)</span>.</li>
+<li>The voter’s ideal policy is <span class="math inline">\(0\)</span>. All politicians are identical and share the ideal policy <span class="math inline">\(1\)</span>.</li>
+<li>In period 1, the incumbent chooses policy <span class="math inline">\(x\)</span> without knowing <span class="math inline">\(\varepsilon\)</span>. The voter observes only her welfare <span class="math inline">\(z = -x^2 + \varepsilon\)</span> and re-elects the incumbent if and only if <span class="math inline">\(z \geq k\)</span>; otherwise a challenger takes office.</li>
+<li>In period 2 there is no further election, so whoever holds office chooses <span class="math inline">\(y = 1\)</span>.</li>
+<li><span class="math inline">\(\varepsilon\)</span> has a smooth density <span class="math inline">\(f\)</span> that is symmetric and single-peaked around <span class="math inline">\(0\)</span>.</li>
+<li>The incumbent receives <span class="math inline">\(W - (1-x)^2\)</span> per period in office and <span class="math inline">\(0\)</span> out of office.</li>
+<li>Since every politician chooses <span class="math inline">\(y = 1\)</span> in period 2, the voter is indifferent between the incumbent and a challenger, so any threshold <span class="math inline">\(k\)</span> is credible.</li>
+</ol>
+<p><strong>Notation.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 82%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: left;">first-period policy chosen by the incumbent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y\)</span></td>
+<td style="text-align: left;">second-period policy</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\varepsilon\)</span></td>
+<td style="text-align: left;">factors beyond the incumbent’s control</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(F,\ f\)</span></td>
+<td style="text-align: left;">CDF and density of <span class="math inline">\(\varepsilon\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(z\)</span></td>
+<td style="text-align: left;">voter’s observed welfare</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">voter’s re-election threshold</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(W\)</span></td>
+<td style="text-align: left;">value of holding office in one period</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">discount factor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(u(x)\)</span></td>
+<td style="text-align: left;">incumbent’s total payoff</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x^*,\ k^*\)</span></td>
+<td style="text-align: left;">equilibrium policy and threshold</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1. Probability of re-election.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{re-elect} \iff z \geq k \iff -x^2 + \varepsilon \geq k \iff \varepsilon \geq x^2 + k \\
+&amp;\Pr(\text{re-elect}) = \Pr(\varepsilon \geq x^2 + k) = 1 - F(x^2 + k)
+\end{aligned}
+\]</span></p>
+<p><strong>Step 2. Incumbent’s payoff.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{Period 2: } y = 1 \;\Rightarrow\; W - (1-1)^2 = W \\
+&amp;u(x) = \underbrace{W - (1-x)^2}_{\text{period 1}}
++ \underbrace{\delta W\,\big[1 - F(x^2 + k)\big]}_{\text{period 2}}
+\end{aligned}
+\]</span></p>
+<p><strong>Step 3. First-order condition.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{d}{dx}\big[-(1-x)^2\big] = -2(1-x)\cdot(-1) = 2(1-x) \\
+&amp;\frac{d}{dx}\,F(x^2 + k) = f(x^2 + k)\cdot 2x \\
+&amp;u'(x) = 2(1-x) - 2x\,\delta W f(x^2 + k) = 0
+\end{aligned}
+\]</span></p>
+<p><strong>Step 4. Incumbent’s best response (supply side).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;1 - x = x\,\delta W f(x^2 + k) \\
+&amp;1 = x\big[1 + \delta W f(x^2 + k)\big] \\
+&amp;x = \frac{1}{1 + \delta W f(x^2 + k)}
+\end{aligned}
+\]</span></p>
+<p><strong>Step 5. Voter’s optimal threshold (demand side).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;x \downarrow \iff f(x^2 + k) \uparrow \\
+&amp;\arg\max_{\varepsilon} f(\varepsilon) = 0
+\;\Rightarrow\; x^2 + k = 0
+\;\Rightarrow\; k^* = -x^{*2}
+\end{aligned}
+\]</span></p>
+<p><strong>Step 6. Equilibrium policy.</strong></p>
+<p><span class="math display">\[
+x^* = \frac{1}{1 + \delta W f(0)}
+\]</span></p>
+</details>
 </section>
 </section>
 <section id="comments" class="level2">
