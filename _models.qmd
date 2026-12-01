@@ -352,3 +352,88 @@ x^* = \frac{1}{1 + \delta W f(0)}
 $$
 
 </details>
+
+### Selection model
+
+<details class="model">
+<summary>Fearon (1999): selection</summary>
+
+**Assumptions.**
+
+1. The governing Green party is competent with probability $\pi_G \in (0,1)$; the non-Green alternative is competent with probability $\pi_O \in (0,1)$. Types are private information.
+2. The voter's utility from policy $x$ is $-x^2$. A competent party implements $x = 0$; an incompetent party can at best implement $\hat{x} > 0$. Parties make no strategic choice.
+3. The voter observes only her welfare $z$, which combines the Green party's performance, unobservable noise $\varepsilon$, and a publicly observable common shock $\kappa \geq 0$.
+4. $\varepsilon$ has a smooth density $f$ that is symmetric and single-peaked around $0$, with CDF $F$.
+5. The voter supports the Green party if her posterior that it is competent is at least her prior on the alternative.
+
+**Notation.**
+
+| Symbol | Meaning |
+|:--|:--|
+| $\pi_G,\ \pi_O$ | priors that the Green party / the alternative is competent |
+| $\pi_G'(z)$ | posterior that the Green party is competent after observing $z$ |
+| $\hat{x}$ | best policy an incompetent party can implement |
+| $z$ | voter's observed welfare (the signal) |
+| $\varepsilon$ | unobservable factors beyond the party's control |
+| $F,\ f$ | CDF and density of $\varepsilon$ |
+| $\kappa$ | publicly observable common shock |
+| $R$ | ratio of prior odds, $\dfrac{\pi_O/(1-\pi_O)}{\pi_G/(1-\pi_G)}$ |
+| $k_G$ | cutoff for supporting the Green party when $\kappa = 0$ |
+| $\sigma^2$ | variance of $\varepsilon$ under normality |
+
+: {tbl-colwidths="[18,82]"}
+
+**Step 1. Welfare under a governing Green party ($\kappa = 0$).**
+
+$$
+\begin{aligned}
+z =
+\begin{cases}
+  \varepsilon & \text{Green party competent} \\
+  -\hat{x}^2 + \varepsilon & \text{Green party incompetent}
+\end{cases}
+\qquad\Rightarrow\qquad
+\text{likelihoods: } f(z),\;\; f(z + \hat{x}^2)
+\end{aligned}
+$$
+
+**Step 2. Support rule.**
+
+$$
+\text{support Green} \iff \pi_G'(z) \geq \pi_O
+$$
+
+**Step 3. Bayesian updating.**
+
+$$
+\pi_G'(z) = \frac{\pi_G f(z)}{\pi_G f(z) + (1-\pi_G) f(z + \hat{x}^2)}
+$$
+
+**Step 4. Simplification.**
+
+$$
+\begin{aligned}
+&\frac{\pi_G f(z)}{\pi_G f(z) + (1-\pi_G) f(z + \hat{x}^2)} \geq \pi_O \\
+&\iff \pi_G f(z) \geq \pi_O \pi_G f(z) + \pi_O (1-\pi_G) f(z + \hat{x}^2) \\
+&\iff \pi_G (1-\pi_O) f(z) \geq \pi_O (1-\pi_G) f(z + \hat{x}^2) \\
+&\iff \frac{f(z)}{f(z + \hat{x}^2)} \geq
+\frac{\pi_O / (1-\pi_O)}{\pi_G / (1-\pi_G)} \equiv R
+\end{aligned}
+$$
+
+**Step 5. Cutoff.**
+
+$$
+\begin{aligned}
+&\frac{f(k_G)}{f(k_G + \hat{x}^2)} = R,
+\qquad \text{support Green} \iff z \geq k_G \\[6pt]
+&\pi_G = \pi_O:\quad R = 1
+\;\Rightarrow\; f(k_G) = f(k_G + \hat{x}^2)
+\;\Rightarrow\; k_G = -(k_G + \hat{x}^2)
+\;\Rightarrow\; k_G = -\frac{\hat{x}^2}{2} \\[6pt]
+&\pi_G < \pi_O:\quad R > 1
+\;\Rightarrow\; k_G > -\frac{\hat{x}^2}{2}
+\end{aligned}
+$$
+
+</details>
