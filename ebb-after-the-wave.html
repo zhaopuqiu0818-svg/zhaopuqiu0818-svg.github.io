@@ -811,6 +811,120 @@ x^* = \frac{1}{1 + \delta W f(0)}
 \]</span></p>
 </details>
 </section>
+<section id="selection-model" class="level3">
+<h3 class="anchored" data-anchor-id="selection-model">Selection model</h3>
+<details class="model">
+<summary>
+Fearon (1999): selection
+</summary>
+<p><strong>Assumptions.</strong></p>
+<ol type="1">
+<li>The governing Green party is competent with probability <span class="math inline">\(\pi_G \in (0,1)\)</span>; the non-Green alternative is competent with probability <span class="math inline">\(\pi_O \in (0,1)\)</span>. Types are private information.</li>
+<li>The voter’s utility from policy <span class="math inline">\(x\)</span> is <span class="math inline">\(-x^2\)</span>. A competent party implements <span class="math inline">\(x = 0\)</span>; an incompetent party can at best implement <span class="math inline">\(\hat{x} &gt; 0\)</span>. Parties make no strategic choice.</li>
+<li>The voter observes only her welfare <span class="math inline">\(z\)</span>, which combines the Green party’s performance, unobservable noise <span class="math inline">\(\varepsilon\)</span>, and a publicly observable common shock <span class="math inline">\(\kappa \geq 0\)</span>.</li>
+<li><span class="math inline">\(\varepsilon\)</span> has a smooth density <span class="math inline">\(f\)</span> that is symmetric and single-peaked around <span class="math inline">\(0\)</span>, with CDF <span class="math inline">\(F\)</span>.</li>
+<li>The voter supports the Green party if her posterior that it is competent is at least her prior on the alternative.</li>
+</ol>
+<p><strong>Notation.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 82%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\pi_G,\ \pi_O\)</span></td>
+<td style="text-align: left;">priors that the Green party / the alternative is competent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\pi_G'(z)\)</span></td>
+<td style="text-align: left;">posterior that the Green party is competent after observing <span class="math inline">\(z\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\hat{x}\)</span></td>
+<td style="text-align: left;">best policy an incompetent party can implement</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(z\)</span></td>
+<td style="text-align: left;">voter’s observed welfare (the signal)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\varepsilon\)</span></td>
+<td style="text-align: left;">unobservable factors beyond the party’s control</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(F,\ f\)</span></td>
+<td style="text-align: left;">CDF and density of <span class="math inline">\(\varepsilon\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\kappa\)</span></td>
+<td style="text-align: left;">publicly observable common shock</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R\)</span></td>
+<td style="text-align: left;">ratio of prior odds, <span class="math inline">\(\dfrac{\pi_O/(1-\pi_O)}{\pi_G/(1-\pi_G)}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k_G\)</span></td>
+<td style="text-align: left;">cutoff for supporting the Green party when <span class="math inline">\(\kappa = 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sigma^2\)</span></td>
+<td style="text-align: left;">variance of <span class="math inline">\(\varepsilon\)</span> under normality</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1. Welfare under a governing Green party (<span class="math inline">\(\kappa = 0\)</span>).</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+z =
+\begin{cases}
+  \varepsilon &amp; \text{Green party competent} \\
+  -\hat{x}^2 + \varepsilon &amp; \text{Green party incompetent}
+\end{cases}
+\qquad\Rightarrow\qquad
+\text{likelihoods: } f(z),\;\; f(z + \hat{x}^2)
+\end{aligned}
+\]</span></p>
+<p><strong>Step 2. Support rule.</strong></p>
+<p><span class="math display">\[
+\text{support Green} \iff \pi_G'(z) \geq \pi_O
+\]</span></p>
+<p><strong>Step 3. Bayesian updating.</strong></p>
+<p><span class="math display">\[
+\pi_G'(z) = \frac{\pi_G f(z)}{\pi_G f(z) + (1-\pi_G) f(z + \hat{x}^2)}
+\]</span></p>
+<p><strong>Step 4. Simplification.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{\pi_G f(z)}{\pi_G f(z) + (1-\pi_G) f(z + \hat{x}^2)} \geq \pi_O \\
+&amp;\iff \pi_G f(z) \geq \pi_O \pi_G f(z) + \pi_O (1-\pi_G) f(z + \hat{x}^2) \\
+&amp;\iff \pi_G (1-\pi_O) f(z) \geq \pi_O (1-\pi_G) f(z + \hat{x}^2) \\
+&amp;\iff \frac{f(z)}{f(z + \hat{x}^2)} \geq
+\frac{\pi_O / (1-\pi_O)}{\pi_G / (1-\pi_G)} \equiv R
+\end{aligned}
+\]</span></p>
+<p><strong>Step 5. Cutoff.</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\frac{f(k_G)}{f(k_G + \hat{x}^2)} = R,
+\qquad \text{support Green} \iff z \geq k_G \\[6pt]
+&amp;\pi_G = \pi_O:\quad R = 1
+\;\Rightarrow\; f(k_G) = f(k_G + \hat{x}^2)
+\;\Rightarrow\; k_G = -(k_G + \hat{x}^2)
+\;\Rightarrow\; k_G = -\frac{\hat{x}^2}{2} \\[6pt]
+&amp;\pi_G &lt; \pi_O:\quad R &gt; 1
+\;\Rightarrow\; k_G &gt; -\frac{\hat{x}^2}{2}
+\end{aligned}
+\]</span></p>
+</details>
+</section>
 </section>
 <section id="comments" class="level2">
 <h2 class="anchored" data-anchor-id="comments">Comments and suggestions</h2>
